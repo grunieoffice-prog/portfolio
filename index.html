@@ -535,13 +535,14 @@ function route(){ const [a, b] = decodeURIComponent(location.hash.replace(/^#\/?
 function render(){
   const r = route(), s = S();
   let main, title = 'しごとの仕組み化 ポートフォリオ';
-  if (r.page === 'about') { main = aboutPage(); title = `${s.about.title}｜${s.profile.name}`; }
-  else if (r.page === 'process') { main = processPage(); title = `${s.process.title}｜${s.profile.name}`; }
-  else if (r.page === 'works') { main = worksPage(); title = `仕組みの実績｜${s.profile.name}`; }
+  const nm = s.profile.name || s.profile.name_full || "", sfx = nm ? "｜" + nm : "";
+  if (r.page === 'about') { main = aboutPage(); title = `${s.about.title}${sfx}`; }
+  else if (r.page === 'process') { main = processPage(); title = `${s.process.title}${sfx}`; }
+  else if (r.page === 'works') { main = worksPage(); title = `仕組みの実績${sfx}`; }
   else if (r.page === 'case') {
     const i = s.cases.findIndex(c => c.id === r.id);
     if (i < 0) { location.hash = '#/works'; return; }
-    main = casePage(i); title = `${s.cases[i].title}｜${s.profile.name}`;
+    main = casePage(i); title = `${s.cases[i].title}${sfx}`;
   } else main = home();
   app.innerHTML = header() + `<main>${main}</main>` + footer() + (editing ? editBar() : '');
   document.title = title;
